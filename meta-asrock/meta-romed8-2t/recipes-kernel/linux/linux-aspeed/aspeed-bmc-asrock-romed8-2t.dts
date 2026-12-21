@@ -125,6 +125,8 @@
 	nct6779@2d {
 		compatible = "nuvoton,nct6779";
 		reg = <0x2d>;
+		/* CPU temperature; reads 0 while the host is off */
+		nuvoton,tsi-channel-mask = <0x01>;
 	};
 
 	i2c-mux@70 {
@@ -145,7 +147,7 @@
 			#size-cells = <0>;
 			reg = <1>;
 
-			/* "MB Temp" / "Card Side Temp" */
+			/* remote channel 1: "Onboard LAN Temp" */
 			w83773g@4c {
 				compatible = "nuvoton,w83773g";
 				reg = <0x4c>;
@@ -281,8 +283,9 @@
 };
 
 /*
- * Seven fan headers, each with two tach inputs (vendor sensors FANn and
- * FANn_2 read tach n and n+8). UNVERIFIED: PWM channel per header.
+ * Seven fan headers, each with two tach inputs, n and n+8. In the vendor
+ * firmware FAN1 is tach 1/9, FAN2 2/10, FAN3 0/8, FAN4 3/11, FAN5 4/12,
+ * FAN6 5/13 and FAN7 6/14. UNVERIFIED: PWM channel per header.
  */
 &pwm_tacho {
 	status = "okay";
