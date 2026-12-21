@@ -1,0 +1,1160 @@
+{
+    "Exposes": [
+        {
+            "Index": 0,
+            "Name": "3VSB",
+            "PowerState": "Always",
+            "ScaleFactor": 0.3979,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 3.74
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 3.06
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 1,
+            "Name": "5VSB",
+            "PowerState": "Always",
+            "ScaleFactor": 0.2683,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 5.49
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 4.5
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 2,
+            "Name": "VCPU",
+            "PowerState": "On",
+            "ScaleFactor": 0.75,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 1.35
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 0.55
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 3,
+            "Name": "VSOC",
+            "PowerState": "On",
+            "ScaleFactor": 0.75,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 1.21
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 0.63
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 4,
+            "Name": "VCCM ABCD",
+            "PowerState": "On",
+            "ScaleFactor": 1,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 1.32
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 1.08
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 5,
+            "Name": "VCCM EFGH",
+            "PowerState": "On",
+            "ScaleFactor": 1,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 1.32
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 1.08
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 6,
+            "Name": "VPPM ABCD",
+            "PowerState": "On",
+            "ScaleFactor": 0.5,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 2.76
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 2.24
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 7,
+            "Name": "VPPM EFGH",
+            "PowerState": "On",
+            "ScaleFactor": 0.5,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 2.76
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 2.24
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 8,
+            "Name": "LAN 0.83V",
+            "PowerState": "On",
+            "ScaleFactor": 0.75,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 0.92
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 0.74
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 9,
+            "Name": "1.8VSB",
+            "PowerState": "Always",
+            "ScaleFactor": 0.75,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 1.98
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 1.62
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 10,
+            "Name": "1.8V",
+            "PowerState": "On",
+            "ScaleFactor": 0.75,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 1.98
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 1.62
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "BridgeGpio": [
+                {
+                    "Name": "HWM_BAT_EN",
+                    "Polarity": "High",
+                    "SetupTime": 0.5
+                }
+            ],
+            "Index": 11,
+            "Name": "BAT",
+            "PollRate": 43200,
+            "PowerState": "Always",
+            "ScaleFactor": 0.3333,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 3.4
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 2.7
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 12,
+            "Name": "3V",
+            "PowerState": "On",
+            "ScaleFactor": 0.3979,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 3.74
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 3.06
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 13,
+            "Name": "5V",
+            "PowerState": "On",
+            "ScaleFactor": 0.3333,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 5.49
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 4.5
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Index": 14,
+            "Name": "12V",
+            "PowerState": "On",
+            "ScaleFactor": 0.0833,
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 13.2
+                },
+                {
+                    "Direction": "less than",
+                    "Name": "lower critical",
+                    "Severity": 1,
+                    "Value": 10.8
+                }
+            ],
+            "Type": "ADC"
+        },
+        {
+            "Connector": {
+                "Name": "FAN1 Connector",
+                "Pwm": 1,
+                "PwmName": "Pwm 2",
+                "Tachs": [
+                    1,
+                    9
+                ]
+            },
+            "Index": 1,
+            "Name": "FAN1",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Connector": {
+                "Name": "FAN2 Connector",
+                "Pwm": 2,
+                "PwmName": "Pwm 3",
+                "Tachs": [
+                    2,
+                    10
+                ]
+            },
+            "Index": 2,
+            "Name": "FAN2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Connector": {
+                "Name": "FAN3 Connector",
+                "Pwm": 0,
+                "PwmName": "Pwm 1",
+                "Tachs": [
+                    0,
+                    8
+                ]
+            },
+            "Index": 0,
+            "Name": "FAN3",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Connector": {
+                "Name": "FAN4 Connector",
+                "Pwm": 3,
+                "PwmName": "Pwm 4",
+                "Tachs": [
+                    3,
+                    11
+                ]
+            },
+            "Index": 3,
+            "Name": "FAN4",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Connector": {
+                "Name": "FAN5 Connector",
+                "Pwm": 4,
+                "PwmName": "Pwm 5",
+                "Tachs": [
+                    4,
+                    12
+                ]
+            },
+            "Index": 4,
+            "Name": "FAN5",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Connector": {
+                "Name": "FAN6 Connector",
+                "Pwm": 5,
+                "PwmName": "Pwm 6",
+                "Tachs": [
+                    5,
+                    13
+                ]
+            },
+            "Index": 5,
+            "Name": "FAN6",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Connector": {
+                "Name": "FAN7 Connector",
+                "Pwm": 6,
+                "PwmName": "Pwm 7",
+                "Tachs": [
+                    6,
+                    14
+                ]
+            },
+            "Index": 6,
+            "Name": "FAN7",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Index": 9,
+            "Name": "FAN1_2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Index": 10,
+            "Name": "FAN2_2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Index": 8,
+            "Name": "FAN3_2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Index": 11,
+            "Name": "FAN4_2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Index": 12,
+            "Name": "FAN5_2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Index": 13,
+            "Name": "FAN6_2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Index": 14,
+            "Name": "FAN7_2",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "less than",
+                    "Name": "lower non critical",
+                    "Severity": 0,
+                    "Value": 100
+                }
+            ],
+            "Type": "AspeedFan"
+        },
+        {
+            "Address": "0x2d",
+            "Bus": 1,
+            "Labels": [
+                "SYSTIN",
+                "AUXTIN1",
+                "TSI0_TEMP"
+            ],
+            "Name": "Card Side Temp",
+            "Name1": "NCT6779 temp2",
+            "Name2": "NCT6779 temp3",
+            "Name3": "MB Temp",
+            "Name4": "NCT6779 temp5",
+            "Name5": "NCT6779 temp6",
+            "Name6": "NCT6779 temp7",
+            "Name7": "NCT6779 temp8",
+            "Name8": "NCT6779 temp9",
+            "Name9": "NCT6779 temp10",
+            "Name10": "NCT6779 temp11",
+            "Name11": "NCT6779 temp12",
+            "Name12": "CPU Temp",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Index": 1,
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 68
+                },
+                {
+                    "Direction": "greater than",
+                    "Index": 4,
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 55
+                },
+                {
+                    "Direction": "greater than",
+                    "Index": 13,
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 94
+                },
+                {
+                    "Direction": "greater than",
+                    "Index": 13,
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 93
+                }
+            ],
+            "Type": "NCT6779"
+        },
+        {
+            "Address": "0x4c",
+            "Bus": 21,
+            "Labels": [
+                "temp2"
+            ],
+            "Name": "W83773G Local Temp",
+            "Name1": "Onboard LAN Temp",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Index": 2,
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 104
+                },
+                {
+                    "Direction": "greater than",
+                    "Index": 2,
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 103
+                }
+            ],
+            "Type": "W83773G"
+        },
+        {
+            "Address": "0x18",
+            "Bus": 24,
+            "Name": "DIMM A Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "Address": "0x1a",
+            "Bus": 24,
+            "Name": "DIMM B Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "Address": "0x1c",
+            "Bus": 24,
+            "Name": "DIMM C Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "Address": "0x1e",
+            "Bus": 24,
+            "Name": "DIMM D Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "Address": "0x18",
+            "Bus": 25,
+            "Name": "DIMM E Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "Address": "0x1a",
+            "Bus": 25,
+            "Name": "DIMM F Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "Address": "0x1c",
+            "Bus": 25,
+            "Name": "DIMM G Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "Address": "0x1e",
+            "Bus": 25,
+            "Name": "DIMM H Temp",
+            "PowerState": "BiosPost",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 85
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 84
+                }
+            ],
+            "Type": "JC42"
+        },
+        {
+            "FailSafePercent": 100,
+            "MinThermalOutput": 30,
+            "Name": "Main",
+            "Type": "Pid.Zone",
+            "ZoneIndex": 0
+        },
+        {
+            "Class": "temp",
+            "Inputs": [
+                "CPU Temp"
+            ],
+            "Name": "CPU Stepwise",
+            "NegativeHysteresis": 3,
+            "Output": [
+                100.0,
+                30.0,
+                35.0,
+                40.0,
+                60.0,
+                70.0,
+                75.0,
+                80.0,
+                85.0,
+                90.0,
+                95.0,
+                100.0
+            ],
+            "PositiveHysteresis": 0,
+            "Reading": [
+                0.0,
+                10.0,
+                40.0,
+                45.0,
+                50.0,
+                65.0,
+                70.0,
+                74.0,
+                78.0,
+                82.0,
+                86.0,
+                90.0
+            ],
+            "Type": "Stepwise",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "temp",
+            "Inputs": [
+                "DIMM A Temp",
+                "DIMM B Temp",
+                "DIMM C Temp",
+                "DIMM D Temp",
+                "DIMM E Temp",
+                "DIMM F Temp",
+                "DIMM G Temp",
+                "DIMM H Temp"
+            ],
+            "MissingIsAcceptable": [
+                "DIMM A Temp",
+                "DIMM B Temp",
+                "DIMM C Temp",
+                "DIMM D Temp",
+                "DIMM E Temp",
+                "DIMM F Temp",
+                "DIMM G Temp",
+                "DIMM H Temp"
+            ],
+            "Name": "DIMM Stepwise",
+            "NegativeHysteresis": 3,
+            "Output": [
+                30.0,
+                40.0,
+                50.0,
+                60.0,
+                70.0,
+                85.0,
+                100.0
+            ],
+            "PositiveHysteresis": 0,
+            "Reading": [
+                0.0,
+                55.0,
+                60.0,
+                65.0,
+                70.0,
+                75.0,
+                80.0
+            ],
+            "Type": "Stepwise",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "temp",
+            "Inputs": [
+                "Onboard LAN Temp"
+            ],
+            "MissingIsAcceptable": [
+                "Onboard LAN Temp"
+            ],
+            "Name": "LAN Stepwise",
+            "NegativeHysteresis": 3,
+            "Output": [
+                30.0,
+                40.0,
+                55.0,
+                75.0,
+                100.0
+            ],
+            "PositiveHysteresis": 0,
+            "Reading": [
+                0.0,
+                60.0,
+                70.0,
+                80.0,
+                90.0
+            ],
+            "Type": "Stepwise",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "fan",
+            "FFGainCoefficient": 1,
+            "FFOffCoefficient": 0,
+            "ICoefficient": 0,
+            "ILimitMax": 0,
+            "ILimitMin": 0,
+            "Inputs": [
+                "FAN1",
+                "FAN2",
+                "FAN3",
+                "FAN4"
+            ],
+            "Name": "Fan Pwm 1",
+            "OutLimitMax": 100,
+            "OutLimitMin": 30,
+            "Outputs": [
+                "Pwm 1"
+            ],
+            "PCoefficient": 0,
+            "SlewNeg": 0,
+            "SlewPos": 0,
+            "Type": "Pid",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "fan",
+            "FFGainCoefficient": 1,
+            "FFOffCoefficient": 0,
+            "ICoefficient": 0,
+            "ILimitMax": 0,
+            "ILimitMin": 0,
+            "Inputs": [
+                "FAN1",
+                "FAN2",
+                "FAN3",
+                "FAN4"
+            ],
+            "Name": "Fan Pwm 2",
+            "OutLimitMax": 100,
+            "OutLimitMin": 30,
+            "Outputs": [
+                "Pwm 2"
+            ],
+            "PCoefficient": 0,
+            "SlewNeg": 0,
+            "SlewPos": 0,
+            "Type": "Pid",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "fan",
+            "FFGainCoefficient": 1,
+            "FFOffCoefficient": 0,
+            "ICoefficient": 0,
+            "ILimitMax": 0,
+            "ILimitMin": 0,
+            "Inputs": [
+                "FAN1",
+                "FAN2",
+                "FAN3",
+                "FAN4"
+            ],
+            "Name": "Fan Pwm 3",
+            "OutLimitMax": 100,
+            "OutLimitMin": 30,
+            "Outputs": [
+                "Pwm 3"
+            ],
+            "PCoefficient": 0,
+            "SlewNeg": 0,
+            "SlewPos": 0,
+            "Type": "Pid",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "fan",
+            "FFGainCoefficient": 1,
+            "FFOffCoefficient": 0,
+            "ICoefficient": 0,
+            "ILimitMax": 0,
+            "ILimitMin": 0,
+            "Inputs": [
+                "FAN1",
+                "FAN2",
+                "FAN3",
+                "FAN4"
+            ],
+            "Name": "Fan Pwm 4",
+            "OutLimitMax": 100,
+            "OutLimitMin": 30,
+            "Outputs": [
+                "Pwm 4"
+            ],
+            "PCoefficient": 0,
+            "SlewNeg": 0,
+            "SlewPos": 0,
+            "Type": "Pid",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "fan",
+            "FFGainCoefficient": 1,
+            "FFOffCoefficient": 0,
+            "ICoefficient": 0,
+            "ILimitMax": 0,
+            "ILimitMin": 0,
+            "Inputs": [
+                "FAN1",
+                "FAN2",
+                "FAN3",
+                "FAN4"
+            ],
+            "Name": "Fan Pwm 5",
+            "OutLimitMax": 100,
+            "OutLimitMin": 30,
+            "Outputs": [
+                "Pwm 5"
+            ],
+            "PCoefficient": 0,
+            "SlewNeg": 0,
+            "SlewPos": 0,
+            "Type": "Pid",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "fan",
+            "FFGainCoefficient": 1,
+            "FFOffCoefficient": 0,
+            "ICoefficient": 0,
+            "ILimitMax": 0,
+            "ILimitMin": 0,
+            "Inputs": [
+                "FAN1",
+                "FAN2",
+                "FAN3",
+                "FAN4"
+            ],
+            "Name": "Fan Pwm 6",
+            "OutLimitMax": 100,
+            "OutLimitMin": 30,
+            "Outputs": [
+                "Pwm 6"
+            ],
+            "PCoefficient": 0,
+            "SlewNeg": 0,
+            "SlewPos": 0,
+            "Type": "Pid",
+            "Zones": [
+                "Main"
+            ]
+        },
+        {
+            "Class": "fan",
+            "FFGainCoefficient": 1,
+            "FFOffCoefficient": 0,
+            "ICoefficient": 0,
+            "ILimitMax": 0,
+            "ILimitMin": 0,
+            "Inputs": [
+                "FAN1",
+                "FAN2",
+                "FAN3",
+                "FAN4"
+            ],
+            "Name": "Fan Pwm 7",
+            "OutLimitMax": 100,
+            "OutLimitMin": 30,
+            "Outputs": [
+                "Pwm 7"
+            ],
+            "PCoefficient": 0,
+            "SlewNeg": 0,
+            "SlewPos": 0,
+            "Type": "Pid",
+            "Zones": [
+                "Main"
+            ]
+        }
+    ],
+    "Name": "ASRock ROMED8-2T",
+    "Probe": "xyz.openbmc_project.FruDevice({'BOARD_PRODUCT_NAME': 'ROMED8-2T'})",
+    "Type": "Board",
+    "xyz.openbmc_project.Inventory.Decorator.Asset": {
+        "Manufacturer": "$BOARD_MANUFACTURER",
+        "Model": "$BOARD_PRODUCT_NAME",
+        "PartNumber": "$BOARD_PART_NUMBER",
+        "SerialNumber": "$BOARD_SERIAL_NUMBER"
+    },
+    "xyz.openbmc_project.Inventory.Item.System": {}
+}
