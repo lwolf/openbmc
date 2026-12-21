@@ -67,14 +67,22 @@ tasks are reused.
 
 Check that `image-bmc` is exactly 67108864 bytes before flashing.
 
-### Flashing (do it together, after the vendor flash dump)
+### Flashing
 
-The AMI web UI will not take an OpenBMC image. Write `image-bmc` to the
-64 MiB BMC SPI chip either with an external programmer (SOIC-8 clip +
-flashrom) or with ASRock's `socflash` from the host. Keep the vendor dump
-to roll back. The stock image is a second way back: the first 67108864 bytes
-of the vendor `.ima` are a raw flash image (the last 264 bytes are a
-signature), but it resets the BMC settings.
+Dump the vendor flash first. It is the way back, and it keeps the settings:
+
+```sh
+sudo ./socflash_x64 of=vendor.bin       # on the host, over PCIe
+sudo ./socflash_x64 if=image-bmc
+```
+
+The AMI web UI will not take an OpenBMC image. `socflash` works from the
+vendor firmware only: U-Boot in this image closes the bridges it needs, so
+going back takes an external SPI programmer. The first 67108864 bytes of the
+vendor `.ima` are a raw flash image too (the last 264 bytes are a signature),
+but it resets the BMC settings.
+
+IPMI lists no sensors during the first minute after a BMC boot.
 
 ## Where the board facts come from
 
