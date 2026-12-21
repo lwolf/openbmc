@@ -44,6 +44,11 @@ DL_DIR = "${TOPDIR}/../../downloads"
 SSTATE_DIR = "${TOPDIR}/../../sstate"
 CONF
 
+# required: sign with your own key. The in-repo key is public, so the build
+# refuses to use it. Keep the key: it signs every later update too.
+openssl genrsa -out ~/ROMED8-2T.priv 4096
+echo "SIGNING_KEY = \"$HOME/ROMED8-2T.priv\"" >> conf/local.conf
+
 bitbake obmc-phosphor-image
 ```
 
@@ -67,7 +72,9 @@ Check that `image-bmc` is exactly 67108864 bytes before flashing.
 The AMI web UI will not take an OpenBMC image. Write `image-bmc` to the
 64 MiB BMC SPI chip either with an external programmer (SOIC-8 clip +
 flashrom) or with ASRock's `socflash` from the host. Keep the vendor dump
-to roll back.
+to roll back. The stock image is a second way back: the first 67108864 bytes
+of the vendor `.ima` are a raw flash image (the last 264 bytes are a
+signature), but it resets the BMC settings.
 
 ## Where the board facts come from
 
@@ -98,6 +105,9 @@ Extracted from the vendor firmware `ROMED8-2T(03.08.00)BMC.zip`
 | SMI | GPIOAB3 | `TriggerSMI` |
 | PROCHOT | GPIOAA2/AA3 | `ASRR_CPUProcHotTask` |
 | Host BIOS | 32 MiB, magic `aa55aa55` at 0x20000 | BIOS 4.30 image |
+| Power good | GPIOAB1, high = host on | `PDK_GetPSGood`, `PDK_PowerOffChassis` |
+| Heartbeat LED | GPIOH6 | `ASRR_HeartBeatLEDTask` |
+| System fault LED | GPIOZ2 | `ASRR_SystemLedControlTask` |
 
 These GPIO numbers match the ROMED8HM3 line names exactly, so the rest of
 the ROMED8HM3 GPIO map was reused.
@@ -108,7 +118,8 @@ Before flashing, capture from the vendor BMC (needed for rollback and to
 fill gaps):
 
 - [ ] Full SPI dump of the BMC flash (`flashrom` with a clip, or
-      `socflash` backup). This is the only way back to the vendor firmware.
+      `socflash` backup). This is the way back to the current vendor firmware
+      and its settings.
 - [x] `ipmitool mc info`: manufacturer 49622, product ID 4096 (0x1000),
       vendor firmware 2.08; product ID set in `dev_id.json`
 - [x] `ipmitool fru print`, `ipmitool sdr elist` (see below)
@@ -138,7 +149,8 @@ After first boot of OpenBMC:
 - [ ] Fan PWM channel per header (PWM0-6 assumed), tach pairs
 - [ ] ADC channel to rail mapping (3VSB, 5VSB, VCPU, VSOC, VCCM, VPPM, 1.8V...)
 - [ ] Power on/off/reset via `obmcutil` / Redfish
-- [ ] PowerOk (`PWRGD_OUT`, AB1) and POST complete (B0) polarity
+- [ ] PowerOk (`PWRGD_OUT`, AB1) reads 1 with the host on, as the vendor code
+      expects; POST complete (B0) polarity
 - [ ] Heartbeat LED (H6), fault LED (Z2)
 - [ ] Host console / SOL: vuart at 0x2f8 vs the vendor UART route
 - [ ] KCS3 at 0xca2 works with the host `ipmi_si` driver
