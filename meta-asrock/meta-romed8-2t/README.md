@@ -92,11 +92,11 @@ Extracted from the vendor firmware `ROMED8-2T(03.08.00)BMC.zip`
 | MAC addresses | FRU EEPROM 0x3f80 (eth0), 0x3f88 (eth1) | `libasrrcmds.so` |
 | FRU EEPROM | i2c7 @ 0x51, 16-bit addressing | `libasrrglobal.so` |
 | NCT6779D SIO | i2c1 @ 0x2d (CPU temp via its TSI bank) | `libipmipar.so` |
-| Mux | i2c1 PCA9545A @ 0x70: ch1 W83773G @ 0x4c, ch2/ch3 M.2 NVMe-MI @ 0x6a | `libipmipar.so` |
-| Mux | i2c7 PCA9545 @ 0x70: ch0/ch1 DIMM temps | `libipmipar.so` |
+| Mux | i2c1 PCA9545A @ 0x70: ch1 W83773G @ 0x4c (Onboard LAN temp), ch2/ch3 M.2 NVMe-MI @ 0x6a | `libipmipar.so` |
+| Mux | i2c7 PCA9545 @ 0x70: ch0 DIMM A-D, ch1 DIMM E-H temps @ 0x18/1a/1c/1e | `libipmipar.so` |
 | PSU PMBus | i2c2 @ 0x58, 0x59 | `libipmipar.so` |
 | IPMB | i2c8 | `IPMI.conf` |
-| Fans | 7 headers, tach n and n+8 (FANn, FANn_2) | `libipmipar.so` symbols |
+| Fans | 7 headers, two tachs each: FAN1 1/9, FAN2 2/10, FAN3 0/8, FAN4 3/11, FAN5 4/12, FAN6 5/13, FAN7 6/14 | `libipmipar.so` symbols |
 | ADC | channels 0-14 in use | `libipmipar.so` symbols |
 | Power button out | GPIOD1 (D0 = button in, passthrough) | `PDK_PowerOnChassis` |
 | Reset out | GPIOD3 | `PDK_ResetChassis` |
@@ -111,6 +111,27 @@ Extracted from the vendor firmware `ROMED8-2T(03.08.00)BMC.zip`
 
 These GPIO numbers match the ROMED8HM3 line names exactly, so the rest of
 the ROMED8HM3 GPIO map was reused.
+
+## Sensors and fan control
+
+`romed8-2t.json` (entity-manager) matches the FRU board product name
+`ROMED8-2T`. ADC scaling, tach order, I2C addresses and limits come from the
+vendor firmware; the ADC factors reproduce the vendor readings within 1%.
+
+`phosphor-pid-control` runs one zone and gives all seven PWM outputs the same
+duty, so it does not matter which PWM drives which header:
+
+- CPU temperature follows the vendor's default table: 30% below 40 C, 70% at
+  65 C, 100% from 90 C. The DIMM and LAN temperatures can only raise the duty.
+- The duty is 100% while the CPU temperature is missing or below 10 C (the
+  register reads 0 until the CPU is up), while the host is off, and when no
+  configuration matches.
+- FAN1 to FAN4 must be fitted: a missing or stopped one means 100%. For other
+  fan setups change `Inputs` of the `Fan Pwm` entries.
+- The fans go to 100% when the daemon stops or crashes.
+
+Not covered: PMBus PSUs (none fitted to test with) and the TEMP_TR1/TR2
+thermistor inputs.
 
 ## Verify on hardware
 
@@ -145,8 +166,11 @@ After first boot of OpenBMC:
 - [ ] eth0 (dedicated port) gets a link and the right MAC
 - [ ] eth1 NC-SI: link via X550 port, package/channel 0
 - [ ] `i2cdetect` on buses 1, 2, 7, 8 matches the table above
-- [ ] NCT6779D, W83773G hwmon readings are sane
-- [ ] Fan PWM channel per header (PWM0-6 assumed), tach pairs
+- [ ] CPU, MB, Card Side, Onboard LAN and DIMM temperatures match the vendor's
+      (MB Temp is assumed to be AUXTIN1)
+- [ ] Fans slow down with the host idle and speed up under load
+- [ ] BAT reads about 3 V (`HWM_BAT_EN` polarity)
+- [ ] Fan PWM channel per header (PWM0-6 assumed), tach order
 - [ ] ADC channel to rail mapping (3VSB, 5VSB, VCPU, VSOC, VCCM, VPPM, 1.8V...)
 - [ ] Power on/off/reset via `obmcutil` / Redfish
 - [ ] PowerOk (`PWRGD_OUT`, AB1) reads 1 with the host on, as the vendor code
@@ -160,6 +184,5 @@ After first boot of OpenBMC:
 
 ## Not done yet
 
-- entity-manager JSON for sensors (voltages, temps, fans, PSUs)
-- Fan control (phosphor-pid-control)
+- PMBus PSU sensors
 - Upstreaming the device tree to the kernel
